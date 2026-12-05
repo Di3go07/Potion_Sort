@@ -56,7 +56,7 @@ void imprimeMatriz(int **mtz, int n){
 			printf("\t"BOX_V"");
 
 			int num = mtz[i][j];
-			switch (num) {
+			switch (num) { //imprime uma cor para da número
 	    			case 1:
         				printf(FUNDO_VERMELHO " %*s " COR_RESET, TAM, "");
         				break;
@@ -108,6 +108,7 @@ int** editaMatriz(int** mtz, int n){
 		printf("Digite a movimentação dos frascos");
 		printf(ESTILO_ITALICO" (Digite 0 para voltar ao menu)\n"COR_RESET);
 		printf(ESTILO_NEGRITO "Digite os fracos de origem e destino: " COR_RESET);
+		
 		if(scanf("%d%d", &o, &d) != 2){
 			if(feof(stdin))
 				return NULL;
@@ -120,11 +121,11 @@ int** editaMatriz(int** mtz, int n){
 		}
 
 		if(o == 0 || d == 0){
-            return NULL;
+            return NULL; //sai do jogo
         }
 
 		if((o >= 1 && o <= n) && (d >= 1 && d <= n)){
-			o--;
+			o--; //diminui um para o fraco remeter ao seu respectivo índice. Exemplo: F1 -> mtz[i][0]
 			d--;
 		} else {
 			valido = 0;
